@@ -1,0 +1,78 @@
+/*
+  ==============================================================================
+
+    DeckGUI.h
+    Created: 13 Mar 2020 6:44:48pm
+    Author:  matthew
+
+  ==============================================================================
+*/
+
+#pragma once
+
+#include "../JuceLibraryCode/JuceHeader.h"
+#include "DJAudioPlayer.h"
+#include "WaveformDisplay.h"
+#include "PlaylistComponent.h"
+
+//==============================================================================
+/*
+*/
+class DeckGUI    : public Component,
+                   public Button::Listener, 
+                   public Slider::Listener, 
+                   public FileDragAndDropTarget, 
+                   public Timer
+{
+public:
+    DeckGUI(DJAudioPlayer* player, 
+            PlaylistComponent* playlistComponent,
+           AudioFormatManager & 	formatManagerToUse,
+           AudioThumbnailCache & 	cacheToUse );
+    ~DeckGUI();
+
+    void paint (Graphics&) override;
+    void resized() override;
+
+     /** implement Button::Listener */
+    void buttonClicked (Button *) override;
+
+    /** implement Slider::Listener */
+    void sliderValueChanged (Slider *slider) override;
+
+    bool isInterestedInFileDrag (const StringArray &files) override;
+    void filesDropped (const StringArray &files, int x, int y) override; 
+
+    void timerCallback() override; 
+
+private:
+
+    TextButton loadButton{"LOAD"};
+
+    //Task 2
+    //Converted TextButton to image button
+    ImageButton playButton{ "PLAY" };
+    ImageButton stopButton{ "STOP" };
+    TextButton nextButton{ "NEXT" };
+    
+    Slider volSlider; 
+    Slider speedSlider;
+    Slider posSlider;
+
+    Label volSliderName;
+    Label speedSliderName;
+    //
+    //Task3
+    Label currentTrack;
+    //
+    FileChooser fChooser{"Select a file..."};
+
+
+    WaveformDisplay waveformDisplay;
+
+    PlaylistComponent* playlistComponent;
+
+    DJAudioPlayer* player; 
+
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (DeckGUI)
+};
